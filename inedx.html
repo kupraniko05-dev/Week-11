@@ -1,10 +1,144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ka">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="s"></script>
+    <meta name="theme-color" content="#080d1b">
+    <title>კოსმოსური მცველი</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
-</html>
+<body>
+    <main class="game-shell">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="კოსმოსური მცველი - მთავარი">
+                <span class="brand-mark" aria-hidden="true">✦</span>
+                <span>კოსმოსური <strong>მცველი</strong></span>
+            </a>
+            <p class="mission-label"><span class="live-dot"></span> LEVEL 01 · მისია აქტიურია</p>
+        </header>
+
+        <section class="game-layout" aria-label="კოსმოსური თამაში">
+            <div class="game-column">
+                <div class="game-heading">
+                    <div>
+                        <p class="eyebrow">გალაქტიკა საფრთხეშია</p>
+                        <h1>დაიცავი <span>კოსმოსი</span></h1>
+                    </div>
+                    <div class="score-card" aria-live="polite">
+                        <span class="score-label">ქულა</span>
+                        <strong id="score">0000</strong>
+                    </div>
+                </div>
+
+                <div class="arena">
+                    <canvas id="game" width="900" height="560" aria-label="თამაში: C-ით ისროლე, N-ით ესროლე რაკეტა, X-ით გამოიყენე ძლიერი ლაზერი, Space-ით boost, ისრებით ან WASD-ით იმოძრავე"></canvas>
+                    <div class="arena-topline" aria-hidden="true">
+                        <span><i></i> LIVE</span>
+                        <span>SECTOR 07</span>
+                    </div>
+                    <div class="health-hud" aria-live="polite">
+                        <span>HP</span>
+                        <strong id="hp-value">500</strong>
+                        <span class="health-hud-max">/ <b id="hp-max">500</b></span>
+                        <i><b id="hp-meter"></b></i>
+                    </div>
+                    <div id="gameover" class="gameover" hidden>
+                        <div class="gameover-card">
+                            <span class="gameover-icon" aria-hidden="true">✦</span>
+                            <p class="eyebrow">მისია დასრულდა</p>
+                            <h2>ეკიპაჟი დატყვევებულია</h2>
+                            <p>უცხოპლანეტელებმა ხომალდის წევრები შეიპყრეს.<br>საბოლოო ქულა: <strong id="final-score">0</strong></p>
+                            <button id="restart" type="button">თავიდან თამაში <span aria-hidden="true">↻</span></button>
+                        </div>
+                    </div>
+                    <div id="victory" class="victory" hidden>
+                        <div class="gameover-card victory-card">
+                            <span class="gameover-icon" aria-hidden="true">⌁</span>
+                            <p class="eyebrow">LEVEL 01 · მისია შესრულებულია</p>
+                            <h2>დედამიწაზე დაბრუნება</h2>
+                            <p>ფინალური ბოსი დამარცხებულია. დედამიწის ჰანგარში შეგიძლია ხომალდის აღჭურვა.</p>
+                            <section class="hangar-shop" aria-label="ხომალდის ჰანგარი">
+                                <div class="hangar-balance">
+                                    <span>მისიის კრედიტები</span>
+                                    <strong><span id="credit-balance">0</span> CR</strong>
+                                </div>
+                                <div class="shop-items">
+                                    <button id="buy-skin" class="shop-item" type="button">
+                                        <span class="shop-item-icon skin-icon" aria-hidden="true">✦</span>
+                                        <span class="shop-item-copy"><strong>ნებულას სკინი</strong><small>ახალი იისფერი კოსმოსური იერი</small></span>
+                                        <span id="skin-action" class="shop-item-price">350 CR</span>
+                                    </button>
+                                    <button id="upgrade-engine" class="shop-item" type="button">
+                                        <span class="shop-item-icon engine-icon" aria-hidden="true">➤</span>
+                                        <span class="shop-item-copy"><strong>იონური ძრავა <small id="engine-level">L0</small></strong><small>+60 სიჩქარე · +100 HP</small></span>
+                                        <span id="engine-action" class="shop-item-price">500 CR</span>
+                                    </button>
+                                </div>
+                                <p id="shop-status" class="shop-status" aria-live="polite">შეძენილი გაუმჯობესებები შემდეგ გაფრენაზე ამოქმედდება.</p>
+                            </section>
+                            <button id="replay" type="button">LEVEL 1-ის ხელახლა დაწყება <span aria-hidden="true">↻</span></button>
+                        </div>
+                    </div>
+                </div>
+                <p class="game-caption"><span class="caption-star">✦</span> აარიდე თავი მტრის ლაზერებს — თითო მოხვედრა 10 HP-ს გაკლებს. 1000 ქულაზე ფინალური ბოსი გელოდება.</p>
+            </div>
+
+            <aside class="sidebar">
+                <section class="side-card objective-card">
+                    <div class="card-icon" aria-hidden="true">◎</div>
+                    <div>
+                        <p class="eyebrow">შენი მისია</p>
+                        <h2>გახდი გალაქტიკის მცველი</h2>
+                    </div>
+                    <p class="side-copy">მართე უცხოპლანეტური რაკეტა, გაანადგურე მოწინააღმდეგეები და რაც შეიძლება დიდხანს გაძელი.</p>
+                </section>
+
+                <section class="side-card controls-card">
+                    <p class="eyebrow">მართვა</p>
+                    <div class="control-row">
+                        <span class="control-symbol">↔</span>
+                        <span>მოძრაობა</span>
+                        <span class="key-group"><kbd>←</kbd><kbd>→</kbd></span>
+                    </div>
+                    <div class="control-row">
+                        <span class="control-symbol shoot">✳</span>
+                        <span>სროლა</span>
+                        <kbd class="wide-key">C</kbd>
+                    </div>
+                    <div class="control-row">
+                        <span class="control-symbol power">✦</span>
+                        <span>ძლიერი ლაზერი <b id="power-shots" class="ammo-count">0</b></span>
+                        <kbd class="wide-key">X</kbd>
+                    </div>
+                    <div class="control-row">
+                        <span class="control-symbol rocket">◈</span>
+                        <span>რაკეტა <b id="rocket-count" class="ammo-count">4</b></span>
+                        <kbd class="wide-key">N</kbd>
+                    </div>
+                    <div class="control-row">
+                        <span class="control-symbol boost">➤</span>
+                        <span>Boost</span>
+                        <kbd class="wide-key space-key">SPACE</kbd>
+                    </div>
+                    <p class="controls-hint">ძლიერი ლაზერი ყოველ 50 ქულაზე გემატება. ბოსს მხოლოდ ის ანადგურებს; ესკორტს კი მხოლოდ N-ით ნასროლი რაკეტა აზიანებს.</p>
+                </section>
+
+                <section class="boost-card">
+                    <div class="boost-copy">
+                        <span class="boost-icon" aria-hidden="true">➤</span>
+                        <div>
+                            <p class="eyebrow">ენერგია</p>
+                            <strong>BOOST</strong>
+                        </div>
+                        <span id="boost-value" class="boost-value">100%</span>
+                    </div>
+                    <div class="boost-track"><span id="boost-meter"></span></div>
+                    <p>Boost-ით შეჯახება მტრის ხომალდს ანადგურებს; ენერგია აღდგება.</p>
+                </section>
+            </aside>
+        </section>
+        <footer>მოემზადე. დაუმიზნე. დაიცავი გალაქტიკა.</footer>
+    </main>
 </body>
+</html>
